@@ -18,6 +18,20 @@ your PC ──prompt──▶ GPU A (layers 0–9) ──▶ GPU B (layers 10–
 - Friends install it with one Windows installer and get two shortcuts: **DAN Node**
   (share a GPU, with a live dashboard) and **DAN Chat**.
 
+## Results
+
+Measured on Qwen2.5-14B, split between a home RTX 2070 and rented cloud GPUs over the
+internet through the public relay.
+
+| What | Result |
+|---|---|
+| Speculative decoding, split across two networks | 9.6 → 17.4 tok/s |
+| Speculative decoding, one remote GPU | 19.7 → 36.8 tok/s |
+| Planner's predicted vs measured time per token | 134 ms vs 131 ms |
+| Chat start-up time | ~26 s → ~5 s |
+| Two chats at once vs one alone | 13.5 + 13.8 tok/s vs 12.8 tok/s |
+| FP8 activations (opt-in) | 4× fewer bytes between GPUs, ~2× faster first token on long prompts |
+
 **Full guide: [docs/PROJECT.md](docs/PROJECT.md)** — goals, current state, structure,
 algorithms, protocols, security, build and deploy, tests, and roadmap.
 
