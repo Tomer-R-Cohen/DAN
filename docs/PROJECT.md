@@ -404,7 +404,6 @@ deploy/                   dan-infra.service (systemd); prometheus/ is for the ol
 patches/                  llama-provider-owned.patch (applied to llama.cpp 95ef7fc1)
 legacy/                   OLDEST: whole-model providers + llama.cpp RPC path (reference only)
 docs/                     this file + detail docs (§16)
-AGENTS.md, CLAUDE.md      short rules for coding agents, pointing here
 ```
 
 Build outputs (git-ignored): `build-client/` (CPU dev build, tests, sidecar binaries in
